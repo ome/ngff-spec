@@ -290,7 +290,7 @@ where each object describes a dimension (axis) and:
   its inverse MUST NOT appear more than once in a given coordinate system.
 
 The values in the `name` fields MUST be unique within the same coordinate system.
-The length of "axes" MUST be equal to the number of dimensions of the arrays that contain the image data.
+The "axes" array MUST contain at least one object.
 
 (spec:orientation-values)=
 ```{note}
@@ -1530,26 +1530,30 @@ Each object provides the following fields:
 : The `coordinateSystems` field is a JSON array containing [coordinate system metadata](#coordinate-systems-md)
   The following conditions apply to all coordinate systems inside multiscales metadata:
 
-1. The length of the axis names MUST match the number of axes of the array.
-2. *If* a dataset contains exactly 2 spatial dimensions, those dimensions
+1. *If* a dataset contains exactly 2 spatial dimensions, those dimensions
    SHOULD be named 'y' and 'x', except where rule 4 applies.
-3. *If* a dataset contains exactly 3 spatial dimensions, those dimensions
+2. *If* a dataset contains exactly 3 spatial dimensions, those dimensions
    SHOULD be named 'z', 'y', and 'x', except where rule 4 applies.
-4. *If* a dataset contains exactly 1 time dimension, it should be named 't'.
-5. When image data axes map straightforwardly to axes with common names in
+3. *If* a dataset contains exactly 1 time dimension, it should be named 't'.
+4. When image data axes map straightforwardly to axes with common names in
    the relevant field of practice, those axes SHOULD be named according to
    such conventions. For example, spatial frequency axes resulting from a
    Fourier transformation of 'z', 'y', and 'x' SHOULD be named 'w', 'v', and
    'u', respectively. Similarly, a temporal frequency axis resulting from
    a Fourier transformation of the 't' axis SHOULD be named 'w' or 'ω'.
-6. Axis names MUST NOT be repeated within a dataset, and SHOULD NOT be
+5. Axis names MUST NOT be repeated within a dataset, and SHOULD NOT be
    different only by upper/lower-case. For example, the same dataset SHOULD
    NOT have both an 'X' and an 'x' axis.
-7. The order of the axes MUST match their ordering within the data if
+
+  The following additional conditions apply to the "[intrinsic](#spec:hint:multiscales-intrinsic-coordinate-system)" coordinate system,
+  i.e. the coordinate system named in the `output` of the `coordinateTransformations` under `datasets`:
+
+1. The length of the axes MUST be equal to the dimensionality of the Zarr
+   arrays storing the image data (see `datasets:path`).
+2. The order of the axes MUST match their ordering within the data if
    applicable. For example, if the axes are ordered as "DZYX", where 'D' is a
    field of displacement vectors, then the vectors must be ordered as "ZYX"
    within the array.
-
 
 (spec:hint:multiscales-intrinsic-coordinate-system)=
 ```{hint}
