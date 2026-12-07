@@ -193,10 +193,12 @@
           "type": "array",
           "items": {
             "type": "number",
-            "exclusiveMinimum": 0
+            "not": {
+               "const": 0
+              }
+            }
           }
-        }
-      },
+        },
       "required": [
         "scale"
       ]
