@@ -258,7 +258,7 @@ where each object describes a dimension (axis) and:
   and can provide a longer name or description of an axis and its properties.
 
 The values in the `name` fields MUST be unique within the same coordinate system.
-The length of "axes" MUST be equal to the number of dimensions of the arrays that contain the image data.
+The "axes" array MUST contain at least one object.
 
 Arrays are inherently discrete (see Array coordinate systems, below)
 but are often used to store discrete samples of a continuous variable.
@@ -1286,7 +1286,7 @@ Each object provides the following fields:
 : The `coordinateSystems` field is a JSON array containing [coordinate system metadata](#coordinate-systems-md)
   The following conditions apply to all coordinate systems inside multiscales metadata:
 
-  - The length of `axes` must be between 2 and 5 and MUST be equal to the dimensionality of the Zarr arrays storing the image data (see `datasets:path`).
+  - The length of `axes` MUST be between 2 and 5.
   - `axes` MUST contain 2 or 3 entries of `type:space`
   - `axes` MAY contain one additional entry of `type:time`
   - `axes` MAY contain one additional entry of `type:channel` or a null / custom type.
@@ -1295,6 +1295,12 @@ Each object provides the following fields:
   - If there are three spatial axes where two correspond to the image plane (`yx`)
     and images are stacked along the other (anisotropic) axis (`z`),
     the spatial axes SHOULD be ordered as `zyx`.
+
+  The following additional condition applies to the "[intrinsic](#spec:hint:multiscales-intrinsic-coordinate-system)" coordinate system,
+  i.e. the coordinate system named in the `output` of the `coordinateTransformations` under `datasets`:
+
+  - The length of `axes` MUST be equal to the dimensionality of the Zarr
+   arrays storing the image data (see `datasets:path`).
 
 ```{hint}
 (spec:hint:multiscales-intrinsic-coordinate-system)=
